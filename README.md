@@ -1,25 +1,20 @@
 # recoveryAI
 Specialised app for drug and alcohol recovery service users. 
 
-pathwaycare-mvp/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                             # Automated TypeScript & security checks
-├── supabase/
-│   ├── migrations/
-│   │   └── 202612070001_initial_schema.sql    # Database tables, RLS policies & seed data
-│   └── functions/
-│       ├── gemini-recovery-companion/
-│       │   └── index.ts                       # Gemini 2.5 Flash + crisis guardrail
-│       └── gemini-policy-insights/
-│           └── index.ts                       # Gemini 2.5 Pro anonymized synthesis
-├── src/
-│   ├── lib/
-│   │   └── supabase.ts                        # Typed Supabase client
-│   └── components/
-│       ├── CrisisBanner.tsx                   # Persistent UK NHS/Samaritans safety modal
-│       ├── ServiceUserDashboard.tsx           # Check-in form, AI companion & appointment tracker
-│       └── ClinicianDashboard.tsx             # Regional KPIs, barrier charts & policy brief export
-├── .env.example                               # Environment variable template
-├── .gitignore                                 # Prevents leaking secrets/keys
-└── README.md                                  # Architecture, setup & clinical safety docs
+# PathwayCare UK — Dual-Sided Drug & Alcohol Recovery Platform
+
+A specialized recovery tracking and public health intelligence web application designed for service users and commissioning clinicians across **Hertfordshire** and **Buckinghamshire**.
+
+## Architecture
+- **Frontend:** React, TypeScript, Tailwind CSS (prototyped via Lovable)
+- **Database & Auth:** Supabase PostgreSQL with strict Row-Level Security (RLS)
+- **AI Engine:**
+  - `gemini-2.5-flash`: Low-latency user check-in reflections with deterministic UK crisis escalation guardrails.
+  - `gemini-2.5-pro`: Anonymized cohort synthesis and policy brief generation for local authority commissioners.
+
+## Setup Instructions
+1. Clone this repository and copy `.env.example` to `.env`.
+2. Run `supabase db push` to apply `supabase/migrations/202612070001_initial_schema.sql`.
+3. Set your Gemini API key securely in Supabase:
+   ```bash
+   supabase secrets set GEMINI_API_KEY=your_google_ai_studio_key
