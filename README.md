@@ -1,4 +1,4 @@
-# recoveryAI
+# RecoveryAI
 Specialised app for drug and alcohol recovery service users. 
 
 # PathwayCare UK — Dual-Sided Drug & Alcohol Recovery Platform
