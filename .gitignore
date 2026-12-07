@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Environment & Secrets (NEVER commit API keys)
+.env
+.env.local
+.env.*.local
+supabase/.temp/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
